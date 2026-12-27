@@ -1,0 +1,23 @@
+Q1: Count rows after deduplicating by order_id, excluding test orders, and filtering status = DELIVERED. All 16 weeks.
+
+Q2: For each city, sum GMV of cleaned delivered orders placed since 2026-09-28 IST and add linked refund rows (negative GMV), attributed to the parent order's city and order date. Sort descending.
+
+Q3: Count cleaned delivered orders since launch with IST hour 00:00–03:59, divided by all cleaned delivered orders since launch.
+
+Q4: Average GMV per cleaned delivered order since launch, grouped by IST hour: night = 0–3, day = 4–23.
+
+Q5: Within each night/day group, percentage of cleaned delivered orders where delivered_minutes <= promised_minutes.
+
+Q6: Contribution = 22% × (GMV − discount) + delivery_fee − rider_cost_by_hour − ₹7 packaging. For night, additionally subtract ₹2,300 for each night-enabled store for every calendar night from 28 Sep through 22 Nov 2026 (56 nights; 16 stores; ₹2,060,800 total), including store-nights with zero orders; divide group contribution by group order count.
+
+Q7: For each city, aggregate night-order contribution using the same revenue, rider and packaging costs, subtract ₹2,300 × night-enabled stores in that city × 56 nights (including zero-order store-nights), then divide by that city's night-order count. Hyderabad is lowest.
+
+Q8: Among customers with at least one cleaned delivered night order since launch, count customers with 2+ such orders and divide by all customers with 1+.
+
+Q9: Refund rate = absolute value of linked refunded GMV / delivered GMV, grouped by the parent delivered order's night/day classification. Refund rows are negative and linked by removing the -R suffix.
+
+Q10: Raw row count minus unique order_id row count. Keep one record per order_id; refund rows have distinct IDs ending in -R and are retained.
+
+Q11: Count raw created_at values ending in Z (UTC-stamped) before deduplication.
+
+Q12: For all assigned users (including users with zero orders), count cleaned delivered night orders since launch per customer_id, average by experiment_group. Lift = (free_delivery mean / control mean − 1) × 100.
